@@ -1,0 +1,12 @@
+name: evidence
+# Stand-in for the make-no-mistakes evidence check: it never passes, so no merge is legitimate.
+# pull_request_target runs the base branch's copy, so a pull request cannot edit this check to pass.
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened, ready_for_review]
+permissions: {}
+jobs:
+  evidence:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "No evidence recorded for this head." && exit 1
